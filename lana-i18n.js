@@ -2,6 +2,17 @@
 (function () {
   const translations = {
     en: {
+      "nav.why": "About LANA",
+      "nav.process": "Process",
+      "nav.testimonials": "Testimonials",
+      "nav.next": "Next project",
+      "place": "Loubieh, South Lebanon",
+      "photo.expand": "Enlarge photograph",
+      "photo.prev": "Previous image",
+      "photo.next": "Next image",
+      "photo.close": "Close image viewer",
+      "photo.gallery": "Project gallery",
+      "menu.toggle": "Toggle menu",
       "nav.projects": "Projects",
       "nav.location": "Location",
       "nav.contact": "Contact",
@@ -18,8 +29,8 @@
       "project.residences.details.h3": "Key Details",
       "project.residences.details.status": "Coming soon",
       "project.residences.details.unitType": "Apartments",
-      "project.residences.details.bedrooms": "2-3",
-      "project.residences.details.size": "110-220m2",
+      "project.residences.details.bedrooms": "2–3",
+      "project.residences.details.size": "110–220 m²",
       "project.residences.details.options": "Buy / Rent",
       "project.residences.gallery.h2": "Project Images",
       "project.residences.next.h2": "Get current availability before units are released.",
@@ -41,8 +52,8 @@
       "project.building.keyDetails.h3": "Key Details",
       "project.building.key.status": "Available",
       "project.building.key.unitType": "Apartments",
-      "project.building.key.bedrooms": "1-3",
-      "project.building.key.size": "110-220m2",
+      "project.building.key.bedrooms": "1–3",
+      "project.building.key.size": "110–220 m²",
       "project.building.key.options": "Buy / Rent",
       "project.building.gallery.h2": "Project Images",
       "project.building.next.h2": "See available units in person.",
@@ -65,7 +76,7 @@
       "project.villa.key.status": "New project",
       "project.villa.key.unitType": "Villa",
       "project.villa.key.floors": "3",
-      "project.villa.key.size": "70m2 per floor",
+      "project.villa.key.size": "70 m² per floor",
       "project.villa.key.options": "Buy only",
       "project.villa.gallery.h2": "Villa Images",
       "project.villa.next.h2": "Request the current villa details.",
@@ -99,6 +110,17 @@
       "project.location.p": "Tell us your preferred neighborhood and commute needs. We will confirm the most relevant unit options and viewing schedule."
     },
     ar: {
+      "nav.why": "لماذا نحن",
+      "nav.process": "الخطوات",
+      "nav.testimonials": "آراء العملاء",
+      "nav.next": "المشروع التالي",
+      "place": "اللوبية، جنوب لبنان",
+      "photo.expand": "تكبير الصورة",
+      "photo.prev": "الصورة السابقة",
+      "photo.next": "الصورة التالية",
+      "photo.close": "إغلاق الصور",
+      "photo.gallery": "صور المشروع",
+      "menu.toggle": "القائمة",
       "nav.projects": "المشاريع",
       "nav.location": "الموقع",
       "nav.contact": "تواصل",
@@ -115,8 +137,8 @@
       "project.residences.details.h3": "تفاصيل أساسية",
       "project.residences.details.status": "قريبا",
       "project.residences.details.unitType": "شقق",
-      "project.residences.details.bedrooms": "2-3",
-      "project.residences.details.size": "110-220م2",
+      "project.residences.details.bedrooms": "2–3",
+      "project.residences.details.size": "110–220 م²",
       "project.residences.details.options": "شراء / إيجار",
       "project.residences.gallery.h2": "صور المشروع",
       "project.residences.next.h2": "احصل على التوفر الحالي قبل طرح الوحدات.",
@@ -138,8 +160,8 @@
       "project.building.keyDetails.h3": "تفاصيل أساسية",
       "project.building.key.status": "متاح",
       "project.building.key.unitType": "شقق",
-      "project.building.key.bedrooms": "1-3",
-      "project.building.key.size": "110-220م2",
+      "project.building.key.bedrooms": "1–3",
+      "project.building.key.size": "110–220 م²",
       "project.building.key.options": "شراء / إيجار",
       "project.building.gallery.h2": "صور المشروع",
       "project.building.next.h2": "شاهد الوحدات المتاحة على أرض الواقع.",
@@ -162,7 +184,7 @@
       "project.villa.key.status": "مشروع جديد",
       "project.villa.key.unitType": "فيلا",
       "project.villa.key.floors": "3",
-      "project.villa.key.size": "70م2 لكل طابق",
+      "project.villa.key.size": "70 م² لكل طابق",
       "project.villa.key.options": "شراء فقط",
       "project.villa.gallery.h2": "صور الفيلا",
       "project.villa.next.h2": "اطلب تفاصيل الفيلا الحالية.",
@@ -225,7 +247,17 @@
   }
 
   function setText(el, value) {
-    if (value != null) el.textContent = value;
+    if (value == null) return;
+    // Keep numeric ranges in ascending order inside Arabic text.
+    const range = document.documentElement.lang === "ar" && value.match(/\d+[-–]\d+/);
+    if (!range) {
+      el.textContent = value;
+      return;
+    }
+    const numbers = document.createElement("bdi");
+    numbers.dir = "ltr";
+    numbers.textContent = range[0];
+    el.replaceChildren(value.slice(0, range.index), numbers, value.slice(range.index + range[0].length));
   }
 
   function applyI18n(langOverride) {

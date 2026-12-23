@@ -1,100 +1,84 @@
-// Detail page interactions: image lightbox and keyboard-friendly gallery.
-(function () {
-  function buildLightbox() {
-    const lightbox = document.createElement("div");
-    lightbox.className = "lightbox";
-    lightbox.hidden = true;
-    lightbox.setAttribute("role", "dialog");
-    lightbox.setAttribute("aria-modal", "true");
-    lightbox.setAttribute("aria-label", "Image viewer");
-    lightbox.innerHTML = `
-      <button class="lightbox__close" type="button" aria-label="Close image viewer">&#x2715;</button>
-      <button class="lightbox__nav lightbox__prev" type="button" aria-label="Previous image">&#8249;</button>
-      <img class="lightbox__img" alt="Property photo">
-      <button class="lightbox__nav lightbox__next" type="button" aria-label="Next image">&#8250;</button>
-    `;
-    document.body.appendChild(lightbox);
-    return lightbox;
+// The cover, gallery and full-size viewer share one photograph sequence.
+(() => {
+  const menu = document.querySelector('#mobileNav')
+  const burger = document.querySelector('.burger')
+  function setMenu(open) {
+    menu.hidden = !open
+    burger.setAttribute('aria-expanded', String(open))
   }
-
-  function initDetailGallery() {
-    const galleryImages = Array.from(document.querySelectorAll(".detail-gallery img"));
-    if (!galleryImages.length) return;
-
-    const lightbox = document.querySelector(".lightbox") || buildLightbox();
-    const img = lightbox.querySelector(".lightbox__img");
-    const closeBtn = lightbox.querySelector(".lightbox__close");
-    const prevBtn = lightbox.querySelector(".lightbox__prev");
-    const nextBtn = lightbox.querySelector(".lightbox__next");
-    let index = 0;
-    let lastFocusEl = null;
-
-    galleryImages.forEach((image, i) => {
-      image.setAttribute("role", "button");
-      image.setAttribute("tabindex", "0");
-      image.setAttribute("aria-label", image.alt ? `Open ${image.alt}` : "Open project image");
-      image.addEventListener("click", () => openAt(i, image));
-      image.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openAt(i, image);
-        }
-      });
-    });
-
-    function openAt(nextIndex, opener) {
-      index = (nextIndex + galleryImages.length) % galleryImages.length;
-      const source = galleryImages[index];
-      lastFocusEl = opener || document.activeElement;
-      img.src = source.currentSrc || source.src;
-      img.alt = source.alt || "Property photo";
-      lightbox.hidden = false;
-      document.body.style.overflow = "hidden";
-      const showNav = galleryImages.length > 1;
-      prevBtn.style.display = showNav ? "" : "none";
-      nextBtn.style.display = showNav ? "" : "none";
-      closeBtn.focus();
+  burger.addEventListener('click', () => setMenu(menu.hidden))
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.burger, [data-lang-toggle]')) setMenu(false)
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      setMenu(false)
+      burger.focus()
     }
+  })
 
-    function close() {
-      lightbox.hidden = true;
-      img.removeAttribute("src");
-      document.body.style.overflow = "";
-      lastFocusEl?.focus?.();
-      lastFocusEl = null;
+  const plates = [...document.querySelectorAll('.plate')]
+  const cover = document.querySelector('.enlarge img')
+  const number = document.querySelector('.film b')
+  const viewer = document.createElement('dialog')
+  viewer.className = 'viewer'
+  viewer.dir = 'ltr'
+  viewer.dataset.i18nAria = 'photo.gallery'
+  viewer.innerHTML = `
+    <button class="dismiss" data-i18n-aria="photo.close" autofocus>×</button>
+    <button data-move="-1" data-i18n-aria="photo.prev">‹</button>
+    <img alt="">
+    <button data-move="1" data-i18n-aria="photo.next">›</button>
+    <output></output>`
+  document.body.append(viewer)
+  window.__lanaApplyI18n()
+  let current = 0
+  let enlarged = 0
+  const format = value => String(value).padStart(2, '0')
+  function show(index, full = viewer.open) {
+    const i = (index + plates.length) % plates.length
+    const source = plates[i].querySelector('img')
+    const image = full ? viewer.querySelector('img') : cover
+    image.alt = source.alt
+    image.src = source.src
+    if (full) {
+      enlarged = i
+      viewer.querySelector('output').value = format(i + 1) + ' / ' + format(plates.length)
+    } else {
+      current = i
+      number.textContent = format(i + 1)
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        image.animate([{opacity: .6}, {opacity: 1}], {duration: 320})
+      }
     }
-
-    function prev() {
-      openAt(index - 1);
-    }
-
-    function next() {
-      openAt(index + 1);
-    }
-
-    closeBtn.addEventListener("click", close);
-    prevBtn.addEventListener("click", (event) => {
-      event.stopPropagation();
-      prev();
-    });
-    nextBtn.addEventListener("click", (event) => {
-      event.stopPropagation();
-      next();
-    });
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) close();
-    });
-    window.addEventListener("keydown", (event) => {
-      if (lightbox.hidden) return;
-      if (event.key === "Escape") close();
-      if (event.key === "ArrowLeft") prev();
-      if (event.key === "ArrowRight") next();
-    });
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initDetailGallery);
-  } else {
-    initDetailGallery();
+  function open(index) {
+    show(index, true)
+    viewer.showModal()
   }
-})();
+  plates.forEach((plate, i) => plate.addEventListener('click', () => open(i)))
+  document.querySelector('.enlarge').addEventListener('click', () => open(current))
+  viewer.querySelector('.dismiss').addEventListener('click', () => viewer.close())
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close()
+  })
+  function move(step) {
+    show((viewer.open ? enlarged : current) + step)
+  }
+  document.querySelectorAll('[data-move]').forEach(button => {
+    button.addEventListener('click', () => move(Number(button.dataset.move)))
+  })
+  for (const region of [viewer, document.querySelector('.photograph')]) {
+    region.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') move(-1)
+      if (event.key === 'ArrowRight') move(1)
+    })
+    let start
+    region.addEventListener('touchstart', event => {start = event.touches[0]}, {passive:true})
+    region.addEventListener('touchend', event => {
+      const end = event.changedTouches[0]
+      const dx = end.clientX - start.clientX
+      if (Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY))) move(dx < 0 ? 1 : -1)
+    })
+  }
+})()
