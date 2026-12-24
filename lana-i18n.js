@@ -1,8 +1,22 @@
 // Shared i18n helper for Lana Projects detail pages.
 (function () {
+  document.addEventListener('DOMContentLoaded', () => {
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+  });
   const translations = {
     en: {
-      "nav.why": "About LANA",
+      "sig.explore": "Explore",
+        "sig.projects": "Projects",
+        "sig.contact": "Contact us",
+        "sig.place": "Loubieh, South Lebanon",
+        "sig.hours": "Mon–Sun, 9:00–19:00",
+        "sig.rights": "LANA Projects. All rights reserved.",
+        "sig.home": "Home",
+        "sig.faq": "FAQ",
+        "sig.ig": "Instagram",
+        "sig.wa": "WhatsApp",
+        "nav.why": "About LANA",
       "nav.process": "Process",
       "nav.testimonials": "Testimonials",
       "nav.next": "Next project",
@@ -110,7 +124,17 @@
       "project.location.p": "Tell us your preferred neighborhood and commute needs. We will confirm the most relevant unit options and viewing schedule."
     },
     ar: {
-      "nav.why": "لماذا نحن",
+      "sig.explore": "تصفّح",
+        "sig.projects": "المشاريع",
+        "sig.contact": "تواصل معنا",
+        "sig.place": "اللوبية، جنوب لبنان",
+        "sig.hours": "يومياً من ٩ صباحاً حتى ٧ مساءً",
+        "sig.rights": "لانا بروجيكتس. جميع الحقوق محفوظة.",
+        "sig.home": "الرئيسية",
+        "sig.faq": "الأسئلة الشائعة",
+        "sig.ig": "إنستغرام",
+        "sig.wa": "واتساب",
+        "nav.why": "عن لانا",
       "nav.process": "الخطوات",
       "nav.testimonials": "آراء العملاء",
       "nav.next": "المشروع التالي",

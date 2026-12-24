@@ -15,8 +15,9 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Lana Projects - Premium Real Estate in Saida">
   <meta property="og:description" content="Explore premium apartments and villas in Saida, Lebanon with private viewings and current availability.">
-  <meta property="og:image" content="https://lanaprojects.pages.dev/preview.jpg?v=3">
-  <meta property="og:image:secure_url" content="https://lanaprojects.pages.dev/preview.jpg?v=3">
+  <meta property="og:image" content="https://lanaprojects.pages.dev/edition/share.jpg">
+  <meta property="og:image:secure_url" content="https://lanaprojects.pages.dev/edition/share.jpg">
+  <meta property="og:image:alt" content="LANA Projects wordmark beside an architectural illustration of apartments and an olive tree">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lana Projects - Premium Real Estate in Saida">
   <meta name="twitter:description" content="Premium apartments and villas in Saida, Lebanon with private viewings and current availability.">
-  <meta name="twitter:image" content="https://lanaprojects.pages.dev/preview.jpg?v=3">
+  <meta name="twitter:image" content="https://lanaprojects.pages.dev/edition/share.jpg">
 
   <!-- Preload first hero image for faster LCP -->
   <link rel="preload" as="image" href="edition/olive-wind.jpg" fetchpriority="high">
@@ -40,10 +41,9 @@
     "name": "Lana Projects",
     "url": "https://lanaprojects.pages.dev/",
     "logo": "https://lanaprojects.pages.dev/edition/lana-espresso.svg",
-    "image": "https://lanaprojects.pages.dev/preview.jpg?v=3",
+    "image": "https://lanaprojects.pages.dev/edition/share.jpg",
     "description": "Premium apartments and villas in Saida, Lebanon with private viewings, current availability, and direct guidance.",
     "telephone": "+96103515225",
-    "email": "info@lanaprojects.com",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Saida",
@@ -62,6 +62,10 @@
     ]
   }
   </script>
+  <link rel="icon" href="edition/icon.png" type="image/png">
+  <link rel="icon" href="edition/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="edition/icon.png">
+  <link rel="stylesheet" href="edition/brand.css">
 </head>
 
 <body dir="ltr">
@@ -451,8 +455,18 @@
     </div>
   </section>
 
+  <section id="why" class="story" aria-labelledby="story-title">
+    <div>
+      <div class="section__label" data-i18n="nav.why">About LANA</div>
+      <h2 id="story-title"><span data-i18n="about.start">At home in</span> <em data-i18n="about.end">South Lebanon.</em></h2>
+      <p data-i18n="about.body">At LANA Projects, we design apartments and villas in South Lebanon around the way families live, from a quiet morning outdoors to a full house on Sunday.</p>
+      <p data-i18n="about.detail">At LANA Signature Building, select apartments open onto private gardens. At LANA Villa, three floors give families room to welcome guests while keeping bedrooms private.</p>
+      <a href="#project"><span data-i18n="about.explore">Explore our projects</span><span aria-hidden="true">→</span></a>
+    </div>
+    <img src="edition/loubieh.jpg" alt="" loading="lazy" decoding="async">
+  </section>
   <!-- Why Us -->
-  <section id="why" class="section section--dark section--orbs section--orbs-left">
+  <section id="services" class="section section--dark section--orbs section--orbs-left">
     <div class="divider divider--flip" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;opacity:.4;">
       <svg viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,20 C360,40 720,0 1080,20 C1260,30 1380,10 1440,20 L1440,0 L0,0 Z" fill="rgba(201,150,42,0.04)"/>
@@ -631,8 +645,6 @@
         </div>
         <div class="contact__info">
           <div><strong data-i18n="contact.phoneLabel">Phone:</strong> <a href="tel:+96103515225">+961 03515225</a></div>
-          <!-- FIX 1: Plain mailto link replacing Cloudflare obfuscated email -->
-          <div><strong data-i18n="contact.emailLabel">Email:</strong> <a href="mailto:info@lanaprojects.com">info@lanaprojects.com</a></div>
           <div><strong data-i18n="contact.hoursLabel">Hours:</strong> <span data-i18n="contact.hours">Mon&ndash;Sun, 9:00&ndash;19:00</span></div>
         </div>
       </div>
@@ -652,44 +664,42 @@
 
 </main>
 
-  <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__col footer__col--brand">
-        <div class="footer__brand"><img src="edition/lana-espresso.svg" alt="LANA Projects"></div>
-        <p class="footer__tagline" data-i18n="footer.tagline">Coastal homes in South Lebanon &mdash; guided from inquiry to keys.</p>
-        <a class="footer__social" href="https://instagram.com/lana.projectss" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg width="16" height="16" aria-hidden="true"><use href="#icon-instagram"/></svg>
-        </a>
-      </div>
-
-      <div class="footer__col">
-        <div class="footer__heading" data-i18n="footer.linksHeading">Quick Links</div>
-        <a href="#project" data-i18n="nav.project">Projects</a>
-        <a href="#why" data-i18n="nav.why">Why Us</a>
-        <a href="#process" data-i18n="nav.process">Process</a>
-        <a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a>
-        <a href="#faq" data-i18n="footer.faq">FAQ</a>
-      </div>
-
-      <div class="footer__col">
-        <div class="footer__heading" data-i18n="footer.contactHeading">Get in Touch</div>
-        <a href="tel:+96103515225">+961 03 515 225</a>
-        <a href="mailto:info@lanaprojects.com">info@lanaprojects.com</a>
-        <span data-i18n="footer.location">Loubieh Al-Janoub, South Lebanon</span>
-        <span data-i18n="contact.hours">Mon&ndash;Sun, 9:00&ndash;19:00</span>
-      </div>
+  <footer class="signature" id="footer">
+  <div class="signature-grid">
+    <div class="signature-brand">
+      <a href="#home" dir="ltr"><img src="edition/lana-ivory.svg" alt="LANA">PROJECTS</a>
+      <svg viewBox="0 0 200 70" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M8 59Q96 51 171 11M57 51Q84 39 99 14M107 38Q135 40 158 33"/>
+        <defs><g id="olive-leaf"><path d="M0 0Q15 -15 45 -4Q21 5 0 0L37 -4"/></g></defs>
+        <use href="#olive-leaf" transform="translate(30 55) rotate(-32)"/>
+        <use href="#olive-leaf" transform="translate(60 50) rotate(17)"/>
+        <use href="#olive-leaf" transform="translate(74 40) rotate(-59) scale(.8)"/>
+        <use href="#olive-leaf" transform="translate(85 31) rotate(-21)"/>
+        <use href="#olive-leaf" transform="translate(123 31) rotate(-43) scale(.8)"/>
+        <use href="#olive-leaf" transform="translate(138 37) rotate(8)"/>
+        <use href="#olive-leaf" transform="translate(146 23) rotate(-17)"/>
+        <ellipse cx="106" cy="31" rx="8" ry="5" transform="rotate(-27 106 31)"/>
+        <ellipse cx="132" cy="47" rx="8" ry="5" transform="rotate(32 132 47)"/><path d="M126 43L122 39"/>
+      </svg>
     </div>
-
-    <div class="footer__bottom">
-      <div class="container footer__bottomInner">
-        <span>&copy; <span id="year"></span> <span data-i18n="footer.rights">Lana Projects. All rights reserved.</span></span>
-        <span class="footer__links">
-          <a href="#home" data-i18n="footer.home">Home</a>
-          <a href="#contact" data-i18n="footer.contact">Contact</a>
-        </span>
-      </div>
+    <div>
+      <strong data-i18n="sig.explore">Explore</strong>
+      <a href="#project" data-i18n="sig.projects">Projects</a>
+      <a href="#why" data-i18n="nav.why">About LANA</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a>
+      <a href="#faq" data-i18n="sig.faq">FAQ</a>
     </div>
-  </footer>
+    <div>
+      <strong><a href="#contact" data-i18n="sig.contact">Contact us</a></strong>
+      <a dir="ltr" href="tel:+96103515225">+961 03 515 225</a>
+      <a href="#location" data-i18n="sig.place">Loubieh, South Lebanon</a>
+      <span data-i18n="sig.hours">Mon–Sun, 9:00–19:00</span>
+      <div><a href="https://instagram.com/lana.projectss" target="_blank" rel="noopener" data-i18n="sig.ig">Instagram</a> · <a href="https://wa.me/+96103515225" target="_blank" rel="noopener" data-i18n="sig.wa">WhatsApp</a></div>
+    </div>
+  </div>
+  <div class="signature-base"><span>© <span id="year"></span> <span data-i18n="sig.rights">LANA Projects. All rights reserved.</span></span><a href="#home" data-i18n="sig.home">Home</a></div>
+</footer>
 
   <!-- Back to Top Button -->
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">
@@ -954,7 +964,22 @@
     const translations = {
       en: {
         "label.0":"OUR PORTFOLIO","label.1":"WHERE WE BUILD","label.2":"OUR DIFFERENCE","label.3":"SIMPLE PROCESS","label.4":"CLIENT STORIES","label.5":"GET IN TOUCH","label.6":"Beds","label.7":"Size","label.8":"Options","label.9":"Units","label.10":"Per Floor","label.11":"Floors","label.12":"Buy / Rent","label.13":"Buy Only","label.14":"Limited","label.15":"Accept","label.16":"Decline","label.17":"We use essential cookies to remember your language and improve the browsing experience.",
-        "nav.project":"Projects","nav.why":"About LANA","nav.process":"Process","nav.testimonials":"Testimonials","nav.contact":"Contact",
+        "nav.project":"Projects","about.start": "At home in",
+        "about.end": "South Lebanon.",
+        "about.body": "At LANA Projects, we design apartments and villas in South Lebanon around the way families live, from a quiet morning outdoors to a full house on Sunday.",
+        "about.detail": "At LANA Signature Building, select apartments open onto private gardens. At LANA Villa, three floors give families room to welcome guests while keeping bedrooms private.",
+        "about.explore": "Explore our projects",
+        "sig.explore": "Explore",
+        "sig.projects": "Projects",
+        "sig.contact": "Contact us",
+        "sig.place": "Loubieh, South Lebanon",
+        "sig.hours": "Mon–Sun, 9:00–19:00",
+        "sig.rights": "LANA Projects. All rights reserved.",
+        "sig.home": "Home",
+        "sig.faq": "FAQ",
+        "sig.ig": "Instagram",
+        "sig.wa": "WhatsApp",
+        "nav.why": "About LANA","nav.process":"Process","nav.testimonials":"Testimonials","nav.contact":"Contact",
         "cta.schedule":"Schedule Viewing","cta.explore":"Explore Projects","cta.whatsapp":"WhatsApp","cta.whatsappContact":"Contact on WhatsApp",
         "cta.requestDetails":"Request Details","cta.whatsappNow":"WhatsApp Now","cta.call":"Call",
         "hero.concept":"Architectural concept","hero.kicker":"Loubieh, South Lebanon","hero.title":"Coastal Living,","hero.titleGold":"Elevated.",
@@ -995,7 +1020,22 @@
       },
       ar: {
         "label.0":"مشاريعنا السكنية","label.1":"مواقعنا","label.2":"ما يميّزنا","label.3":"خطوات بسيطة","label.4":"تجارب عملائنا","label.5":"تواصل معنا","label.6":"غرف نوم","label.7":"المساحة","label.8":"الخيارات","label.9":"الوحدات","label.10":"لكل طابق","label.11":"طوابق","label.12":"شراء أو إيجار","label.13":"للبيع فقط","label.14":"محدودة","label.15":"قبول","label.16":"رفض","label.17":"نستخدم ملفات تعريف الارتباط الأساسية لتذكّر لغتك وتحسين تجربة التصفح.",
-        "nav.project":"\u0627\u0644\u0645\u0634\u0627\u0631\u064A\u0639","nav.why":"\u0644\u0645\u0627\u0630\u0627 \u0646\u062D\u0646","nav.process":"\u0627\u0644\u062E\u0637\u0648\u0627\u062A","nav.testimonials":"\u0622\u0631\u0627\u0621 \u0627\u0644\u0639\u0645\u0644\u0627\u0621","nav.contact":"\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627",
+        "nav.project":"\u0627\u0644\u0645\u0634\u0627\u0631\u064A\u0639","about.start": "بيوتنا في",
+        "about.end": "جنوب لبنان",
+        "about.body": "في لانا، نصمّم شققاً وفللاً في جنوب لبنان تناسب تفاصيل الحياة العائلية، من قهوة الصباح في الهواء الطلق إلى جمعة العائلة يوم الأحد.",
+        "about.detail": "في مبنى لانا سيغنتشر، تنفتح بعض الشقق على حدائق خاصة. وفي فيلا لانا، تتوزّع المساحات على ثلاثة طوابق لاستقبال الضيوف مع الحفاظ على خصوصية غرف النوم.",
+        "about.explore": "اكتشف مشاريعنا",
+        "sig.explore": "تصفّح",
+        "sig.projects": "المشاريع",
+        "sig.contact": "تواصل معنا",
+        "sig.place": "اللوبية، جنوب لبنان",
+        "sig.hours": "يومياً من ٩ صباحاً حتى ٧ مساءً",
+        "sig.rights": "لانا بروجيكتس. جميع الحقوق محفوظة.",
+        "sig.home": "الرئيسية",
+        "sig.faq": "الأسئلة الشائعة",
+        "sig.ig": "إنستغرام",
+        "sig.wa": "واتساب",
+        "nav.why": "عن لانا","nav.process":"\u0627\u0644\u062E\u0637\u0648\u0627\u062A","nav.testimonials":"\u0622\u0631\u0627\u0621 \u0627\u0644\u0639\u0645\u0644\u0627\u0621","nav.contact":"\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627",
         "cta.schedule":"احجز معاينة","cta.explore":"استكشف المشاريع","cta.whatsapp":"واتساب","cta.whatsappContact":"تواصل عبر واتساب",
         "cta.requestDetails":"اطلب التفاصيل","cta.whatsappNow":"واتساب الآن","cta.call":"اتصال",
         "hero.concept":"تصوّر معماري","hero.kicker":"اللوبية، جنوب لبنان","hero.title":"حياة ساحلية،","hero.titleGold":" بمستوى راقٍ",
