@@ -66,6 +66,7 @@
   <link rel="icon" href="edition/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="edition/icon.png">
   <link rel="stylesheet" href="edition/brand.css">
+  <link rel="stylesheet" href="edition/finder.css">
 </head>
 
 <body dir="ltr">
@@ -223,7 +224,7 @@
  <a class="btn booking" href="#contact"><span data-i18n="cta.schedule">Schedule Viewing</span><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M1 10H24M16 2L24 10L16 18"/></svg></a>
  <button id="langBtnTop" aria-label="Toggle language">AR</button>
  <button class="burger" aria-controls="mobileNav" aria-expanded="false" aria-label="Open menu"></button></div>
- <div id="mobileNav" hidden><a href="#project" data-i18n="nav.project">Projects</a>
+ <div id="mobileNav" hidden><a href="#finder" data-i18n="finder.link">Find your home</a><a href="#project" data-i18n="nav.project">Projects</a>
 <a href="#why" data-i18n="nav.why">About LANA</a>
 <a href="#location" data-i18n="lead.location">Location</a>
 <a href="#process" data-i18n="nav.process">Process</a>
@@ -252,7 +253,7 @@
       <div class="section__head">
         <div class="section__label" data-i18n="label.0">OUR PORTFOLIO</div>
         <h2 data-i18n="projects.title">Our Projects</h2>
-        <p data-i18n="projects.desc">We focus on a small number of premium developments to ensure quality service and private viewings.</p>
+        <div><p data-i18n="projects.desc">We focus on a small number of premium developments to ensure quality service and private viewings.</p><a class="finder-link" href="#finder"><span data-i18n="finder.link">Find your home</span> ↓</a></div>
       </div>
 
       <div class="projects-magazine">
@@ -389,43 +390,8 @@
     </div>
   </section>
 
-  <section class="leadbar" aria-label="Quick inquiry">
-        <div class="leadbar__grid">
-          <label class="field field--icon">
-            <span data-i18n="lead.location">Location</span>
-            <span class="field__wrap">
-              <svg class="field__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <input id="leadLocation" type="text" data-i18n-placeholder="lead.locationPh" placeholder="e.g., Saida ..." />
-            </span>
-          </label>
-          <label class="field field--icon">
-            <span data-i18n="lead.interest">Interest</span>
-            <span class="field__wrap">
-              <svg class="field__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-              <select id="leadInterest">
-                <option data-i18n="lead.buy">Buy</option>
-                <option data-i18n="lead.rent">Rent</option>
-                <option data-i18n="lead.both">Both</option>
-              </select>
-            </span>
-          </label>
-          <label class="field field--icon">
-            <span data-i18n="lead.budget">Budget</span>
-            <span class="field__wrap">
-              <svg class="field__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              <select id="leadBudget">
-                <option>$50,000 &ndash; $100,000</option>
-                <option>$100,000 &ndash; $200,000</option>
-                <option>$200,000+</option>
-              </select>
-            </span>
-          </label>
-          <button class="btn btn--gold btn--search" id="leadBarBtn" type="button" data-i18n="cta.requestDetails">Request Details</button>
-        </div>
-        <p class="leadbar__note" data-i18n="lead.note">
-          Only 1&ndash;2 projects available right now &mdash; contact us to get the latest units and pricing.
-        </p>
-      </section>
+  <section id="finder" aria-labelledby="finder-title"></section>
+  <script defer src="edition/finder.js"></script>
   <section id="location" class="section section--dark">
     <div class="container location">
       <div class="location__text">
@@ -757,26 +723,6 @@
     </button>
   </div>
   <script>
-    // ── Lead Bar → Pre-fill Contact Form ──
-    const leadBarBtn = document.getElementById("leadBarBtn");
-    if (leadBarBtn) {
-      leadBarBtn.addEventListener("click", () => {
-        const loc = document.getElementById("leadLocation")?.value || "";
-        const interest = document.getElementById("leadInterest")?.value || "";
-        const budget = document.getElementById("leadBudget")?.value || "";
-        const msgField = document.querySelector("#contactForm [name='message']");
-        if (msgField) {
-          const parts = [];
-          if (loc) parts.push("Location: " + loc);
-          if (interest) parts.push("Interest: " + interest);
-          if (budget) parts.push("Budget: " + budget);
-          if (parts.length) msgField.value = parts.join("\n") + "\n\n";
-        }
-        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-        document.querySelector("#contactForm [name='name']")?.focus();
-      });
-    }
-
     // ── Year ──
     // Project detail pages send visitors back with context so the form is ready to use.
     function applyProjectIntent(project, intent) {
@@ -985,7 +931,7 @@
         "hero.concept":"Architectural concept","hero.kicker":"Loubieh, South Lebanon","hero.title":"Coastal Living,","hero.titleGold":"Elevated.",
         "hero.subtitle":"Apartments for sale and rent on the Mediterranean coast of South Lebanon.",
         "trust.private":"Private viewings","trust.verified":"Verified units","trust.reply":"Fast WhatsApp reply",
-        "lead.location":"Location","lead.locationPh":"e.g., Saida ...","lead.interest":"Interest","lead.buy":"Buy","lead.rent":"Rent","lead.both":"Both",
+        "finder.link":"Find your home","lead.location":"Location","lead.locationPh":"e.g., Saida ...","lead.interest":"Interest","lead.buy":"Buy","lead.rent":"Rent","lead.both":"Both",
         "lead.budget":"Budget","lead.note":"Only 1\u20132 projects available right now \u2014 contact us to get the latest units and pricing.",
         "projects.title":"Our Projects","projects.desc":"We focus on a small number of premium developments to ensure quality service and private viewings.",
         "p1.pill":"Available \u00B7 Limited Units","p1.title":"Lana Signature Building","p1.desc":"Modern luxury apartments with elegant interiors, private gardens, and excellent city access.","p1.details":"View Details","p1.cta1":"Schedule Viewing","p1.quick1":"Price list","p1.quick2":"Floor options","p1.quick3":"Private garden",
@@ -1041,7 +987,7 @@
         "hero.concept":"تصوّر معماري","hero.kicker":"اللوبية، جنوب لبنان","hero.title":"حياة ساحلية،","hero.titleGold":" بمستوى راقٍ",
         "hero.subtitle":"شقق للبيع والإيجار على ساحل البحر المتوسط في جنوب لبنان.",
         "trust.private":"معاينات خاصة","trust.verified":"وحدات موثوقة","trust.reply":"رد سريع عبر واتساب",
-        "lead.location":"الموقع","lead.locationPh":"مثال: صيدا","lead.interest":"نوع الطلب","lead.buy":"شراء","lead.rent":"إيجار","lead.both":"شراء أو إيجار",
+        "finder.link":"ابحث عن منزلك","lead.location":"الموقع","lead.locationPh":"مثال: صيدا","lead.interest":"نوع الطلب","lead.buy":"شراء","lead.rent":"إيجار","lead.both":"شراء أو إيجار",
         "lead.budget":"الميزانية","lead.note":"التوفر محدود ويتغير بسرعة. تواصل معنا للحصول على آخر الوحدات والأسعار.",
         "projects.title":"مشاريعنا","projects.desc":"نختار عدداً محدوداً من المشاريع المميزة لنقدم لك خدمة واضحة، معاينات خاصة، ومعلومات دقيقة عن كل وحدة.",
         "p1.pill":"متاح · وحدات محدودة","p1.title":"Lana Signature Building","p1.desc":"شقق عصرية بتشطيبات أنيقة، خيارات حدائق خاصة، وموقع عملي قريب من خدمات المدينة.","p1.details":"عرض التفاصيل","p1.cta1":"احجز معاينة","p1.quick1":"قائمة الأسعار","p1.quick2":"خيارات الطوابق","p1.quick3":"حديقة خاصة",
@@ -1085,6 +1031,7 @@
       document.getElementById("langBtn").textContent    = nextLangLabel;
       document.getElementById("langBtnTop").textContent = nextLangLabel;
       localStorage.setItem("lana_lang", lang);
+      document.dispatchEvent(new Event("lana-language"));
     }
     function toggleLanguage(){ setLanguage(localStorage.getItem("lana_lang") === "ar" ? "en" : "ar"); }
     document.getElementById("langBtn")?.addEventListener("click", toggleLanguage);
