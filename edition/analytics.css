@@ -1,0 +1,10 @@
+.signature-base{flex-wrap:wrap;gap:12px}
+.signature-base .privacy-settings{font:inherit;color:inherit;background:none;border:0;padding:5px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.privacy-choice[hidden]{display:none}
+.privacy-choice{position:fixed;z-index:110;inset-inline-start:24px;bottom:24px;box-sizing:border-box;width:min(410px,calc(100% - 48px));padding:22px;background:#F7F3EB;color:#321E16;border:1px solid #987044;box-shadow:0 6px 26px #321e161a;font:500 14px/1.6 Manrope,sans-serif;max-height:80dvh;overflow:auto;text-align:start}
+:lang(ar) .privacy-choice{font-family:Alexandria,sans-serif;line-height:1.85}
+.privacy-choice p{font:inherit;color:inherit;margin:0 0 16px}
+.privacy-choice div{display:flex;gap:10px}
+.privacy-choice button{flex:1;background:transparent;border:1px solid #321E16;color:#321E16;min-height:44px;font:inherit;font-size:13px;padding:5px;cursor:pointer}
+.privacy-choice button:hover,.privacy-choice button:focus-visible{background:#321E16;color:#F7F3EB}
+@media(max-width:760px){.privacy-choice{inset-inline-start:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 24px);padding:16px;font-size:13px}}

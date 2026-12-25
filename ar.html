@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar">
 <head>
+  <meta name="google-site-verification" content="ZTFkgoBLJJ-_794PVmVmuhwtGjflNUncLJs_Zo6vT-M" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شقق للبيع والإيجار في جنوب لبنان | مشاريع لانا</title>
@@ -71,6 +72,8 @@
   <link rel="stylesheet" href="edition/life.css">
   <script defer src="edition/life.js"></script>
   <script src="edition/language.js"></script>
+  <link rel="stylesheet" href="edition/analytics.css">
+  <script defer src="edition/analytics.js"></script>
 </head>
 
 <body dir="rtl">
@@ -696,19 +699,6 @@
     </svg>
   </button>
 
-  <!-- Cookie Consent Banner -->
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" aria-live="polite">
-    <div class="cookie-banner__inner">
-      <div class="cookie-banner__text">
-        <span data-i18n="label.17">نستخدم ملفات تعريف الارتباط الأساسية لتذكّر لغتك وتحسين تجربة التصفح.</span>
-      </div>
-      <div class="cookie-banner__btns">
-        <button class="btn btn--gold" id="cookieAccept" type="button" data-i18n="label.15">قبول</button>
-        <button class="btn btn--ghost" id="cookieDecline" type="button" data-i18n="label.16">رفض</button>
-      </div>
-    </div>
-  </div>
-
   <!-- WhatsApp Chat Widget -->
   <div class="wa-widget" id="waWidget">
     <div class="wa-panel" id="waPanel">
@@ -881,25 +871,6 @@
     }
     backToTop?.addEventListener("click", scrollPageToTop);
     backToTop?.addEventListener("touchend", scrollPageToTop, { passive: false });
-
-    // ── Cookie Consent ──
-    const cookieBanner = document.getElementById("cookieBanner");
-    const cookieAccept = document.getElementById("cookieAccept");
-    const cookieDecline = document.getElementById("cookieDecline");
-    if (!localStorage.getItem("lana_cookie")) {
-      setTimeout(() => cookieBanner?.classList.add("visible"), 1500);
-    }
-    cookieAccept?.addEventListener("click", () => {
-      localStorage.setItem("lana_cookie", "accepted");
-      cookieBanner?.classList.remove("visible");
-
-    });
-    cookieDecline?.addEventListener("click", () => {
-      localStorage.setItem("lana_cookie", "declined");
-      cookieBanner?.classList.remove("visible");
-
-    });
-
 
     // ── Lazy-load background images ──
     const lazyBgEls = document.querySelectorAll("[data-lazy-bg]");
@@ -1113,6 +1084,7 @@
           const feedback = document.createElement("div");
           feedback.className = "form__feedback";
           if (res.ok) {
+            document.dispatchEvent(new Event("lana-inquiry-sent"));
             feedback.classList.add("form__feedback--success");
             feedback.innerHTML = "<strong>Message sent!</strong> We'll get back to you within a few hours.";
             form.reset();
