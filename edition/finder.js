@@ -65,7 +65,7 @@
       root.querySelector('.finder-output .section__label').textContent =
         n ? t(n===1?'1 project to explore':n+' projects to explore', ['','مشروع واحد','مشروعان','٣ مشاريع'][n])
           : t('No listed match','لا توجد نتائج مطابقة');
-      list.innerHTML = matches.map(p=>`<a href="lana-${p.page}.html">
+      list.innerHTML = matches.map(p=>`<a href="/${ar?"ar-":""}lana-${p.page}">
         <img loading="lazy" src="Photos/${p.photo}" alt="">
         <span><small>${t(...p.status)}</small><b dir="ltr">${p.name}</b>${t(...p.detail)}
         ${p.villa && beds ? '<small>'+t('Bedroom count to confirm','عدد غرف النوم بحاجة إلى تأكيد')+'</small>':''}</span>

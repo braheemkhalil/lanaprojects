@@ -35,7 +35,7 @@
       "cta.call": "Call",
       "project.residences.kicker": "Coming Soon",
       "project.residences.title": "Lana Residences",
-      "project.residences.lede": "A refined residential project planned for buyers and renters who want a prime Saida location, practical amenities, and a polished living experience.",
+      "project.residences.lede": "Coming soon to Loubieh, South Lebanon. Choose from two- and three-bedroom apartments of 110–220 m². Ask when sales and rentals will open.",
       "project.residences.cta.primary": "Request Availability",
       "project.residences.overview.h2": "Project Overview",
       "project.residences.overview.p1": "Lana Residences is designed as a premium mixed-use residential address with apartments, nearby services, and limited unit availability.",
@@ -58,7 +58,7 @@
 
       "project.building.kicker": "Available - Limited Units",
       "project.building.title": "Lana Signature Building",
-      "project.building.lede": "Modern apartments with elegant interiors, private garden options, and a practical Saida location for daily living.",
+      "project.building.lede": "Apartments for sale and rent in Loubieh, South Lebanon, with 1–3 bedrooms and 110–220 m² of space. Select apartments have private gardens.",
       "project.building.cta.primary": "Schedule Viewing",
       "project.building.overview.h2": "Project Overview",
       "project.building.overview.p1": "Lana Signature Building is built for clients who want a polished apartment with reliable guidance from inquiry through viewing and next steps.",
@@ -81,7 +81,7 @@
 
       "project.villa.kicker": "New Project",
       "project.villa.title": "Lana Villa",
-      "project.villa.lede": "A contemporary three-floor villa designed for privacy, comfort, balconies, parking, and modern family living.",
+      "project.villa.lede": "A three-storey villa for sale in Loubieh, South Lebanon, with 70 m² per floor, balconies and parking.",
       "project.villa.cta.primary": "Book a Viewing",
       "project.villa.overview.h2": "Project Overview",
       "project.villa.overview.p1": "Lana Villa is made for buyers who want more privacy than an apartment while keeping convenient access to Saida and nearby services.",
@@ -153,7 +153,7 @@
       "cta.call": "اتصال",
       "project.residences.kicker": "قريبا",
       "project.residences.title": "Lana Residences",
-      "project.residences.lede": "مشروع سكني راق مخطط للراغبين بالشراء أو الإيجار في موقع مميز في صيدا، مع خدمات قريبة وتجربة سكنية منظمة.",
+      "project.residences.lede": "قريباً في اللوبية، جنوب لبنان. شقق بغرفتي نوم أو ثلاث بمساحات من ١١٠ إلى ٢٢٠ م². استفسر عن موعد طرحها للبيع والإيجار.",
       "project.residences.cta.primary": "اطلب التوفر",
       "project.residences.overview.h2": "نظرة عامة",
       "project.residences.overview.p1": "صمم Lana Residences كعنوان سكني راق يضم شققا مختارة وخدمات قريبة وتوفرا محدودا للوحدات.",
@@ -176,7 +176,7 @@
 
       "project.building.kicker": "متاح - وحدات محدودة",
       "project.building.title": "Lana Signature Building",
-      "project.building.lede": "شقق عصرية بتشطيبات أنيقة، وخيارات حدائق خاصة، وموقع عملي في صيدا للحياة اليومية.",
+      "project.building.lede": "شقق للبيع والإيجار في اللوبية، جنوب لبنان، من غرفة إلى ثلاث غرف نوم بمساحات من ١١٠ إلى ٢٢٠ م². تتوفر حدائق خاصة في بعض الشقق.",
       "project.building.cta.primary": "احجز معاينة",
       "project.building.overview.h2": "نظرة عامة",
       "project.building.overview.p1": "تم تصميم Lana Signature Building للعملاء الذين يبحثون عن شقة أنيقة مع متابعة واضحة من الاستفسار حتى المعاينة والخطوات التالية.",
@@ -199,7 +199,7 @@
 
       "project.villa.kicker": "مشروع جديد",
       "project.villa.title": "Lana Villa",
-      "project.villa.lede": "فيلا عصرية من ثلاثة طوابق مصممة للخصوصية والراحة، مع شرفات وموقف سيارات وحياة عائلية حديثة.",
+      "project.villa.lede": "فيلا للبيع في اللوبية، جنوب لبنان، من ثلاثة طوابق بمساحة ٧٠ م² للطابق مع شرفات وموقف سيارات.",
       "project.villa.cta.primary": "احجز معاينة",
       "project.villa.overview.h2": "نظرة عامة",
       "project.villa.overview.p1": "Lana Villa مناسبة للمشترين الذين يريدون خصوصية أكبر من الشقق مع الحفاظ على سهولة الوصول إلى صيدا والخدمات القريبة.",
@@ -256,18 +256,7 @@
     const fromUrl = readLangFromUrl();
     if (fromUrl) return fromUrl;
 
-    const stored = localStorage.getItem("lana_lang");
-    if (stored === "ar" || stored === "en") return stored;
-
-    const docLang = (document.documentElement.lang || "").toLowerCase();
-    if (docLang.startsWith("ar")) return "ar";
-
-    try {
-      const navLang = (navigator.language || "").toLowerCase();
-      if (navLang.startsWith("ar")) return "ar";
-    } catch (_) {}
-
-    return "en";
+    return document.documentElement.lang === "ar" ? "ar" : "en";
   }
 
   function setText(el, value) {
@@ -292,6 +281,7 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.body.dir = lang === "ar" ? "rtl" : "ltr";
     localStorage.setItem("lana_lang", lang);
+      window.syncLanguageURL?.(lang);
 
     document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
       setText(el, dictionary[el.getAttribute("data-i18n-attr")]);
