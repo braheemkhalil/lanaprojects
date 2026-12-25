@@ -30,8 +30,7 @@
   <meta name="twitter:description" content="Premium apartments and villas in Saida, Lebanon with private viewings and current availability.">
   <meta name="twitter:image" content="https://lanaprojects.pages.dev/edition/share.jpg">
 
-  <!-- Preload first hero image for faster LCP -->
-  <link rel="preload" as="image" href="edition/olive-wind.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="edition/golden.css">
 
   <!-- Schema.org structured data for Real Estate -->
   <script type="application/ld+json">
@@ -67,6 +66,8 @@
   <link rel="apple-touch-icon" href="edition/icon.png">
   <link rel="stylesheet" href="edition/brand.css">
   <link rel="stylesheet" href="edition/finder.css">
+  <link rel="stylesheet" href="edition/life.css">
+  <script defer src="edition/life.js"></script>
 </head>
 
 <body dir="ltr">
@@ -233,18 +234,21 @@
  <a href="https://wa.me/+96103515225" target="_blank" rel="noopener">WhatsApp</a></div>
 </header>
 <main id="home">
- <section class="cover">
+ <section class="cover golden">
   <div class="intro">
    <div class="eyebrow" data-i18n="hero.kicker">Loubieh, South Lebanon</div>
-   <h1><span data-i18n="hero.title">Coastal Living,</span><em data-i18n="hero.titleGold">Elevated.</em></h1>
+   <h1><span data-i18n="hero.title">At home in</span><em data-i18n="hero.titleGold">the hills.</em></h1>
    <p data-i18n="hero.subtitle"></p>
    <a class="btn" href="#project"><span data-i18n="cta.explore">Explore Projects</span><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M1 10H24M16 2L24 10L16 18"/></svg></a>
   </div>
-  <div class="architecture">
-   <video muted loop playsinline preload="none" poster="edition/olive-wind.jpg" aria-hidden="true">
-    <source src="edition/olive-wind.mp4" type="video/mp4">
-   </video>
-   <span class="concept-note" data-i18n="hero.concept">Architectural concept</span>
+  <div class="golden-stage">
+   <picture>
+    <img alt="" fetchpriority="high" src="edition/mountain-veranda.jpg">
+   </picture>
+   <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="golden-controls">
+   <span class="concept-note" data-i18n="hero.concept">Illustrative view</span>
    <button type="button" class="motion" aria-label="Pause architectural film" hidden></button>
   </div>
  </section>
@@ -392,31 +396,46 @@
 
   <section id="finder" aria-labelledby="finder-title"></section>
   <script defer src="edition/finder.js"></script>
-  <section id="location" class="section section--dark">
-    <div class="container location">
-      <div class="location__text">
-        <div class="section__label" data-i18n="label.1">WHERE WE BUILD</div>
-        <h2 data-i18n="location.title">Prime Location &ndash; Saida, Loubieh</h2>
-        <p data-i18n="location.desc">
-          All Lana Projects developments are located in the heart of South Lebanon,
-          offering convenient access to schools, shopping, healthcare,
-          and the Mediterranean coastline.
-        </p>
-        <ul class="location__highlights">
-          <li data-i18n="location.l1">Saida - Loubieh</li>
-          <li data-i18n="location.l2">5 min to shopping areas</li>
-          <li data-i18n="location.l3">Close to the sea</li>
-          <li data-i18n="location.l4">Near hospitals &amp; clinics</li>
-        </ul>
+  <section id="location" aria-labelledby="life-title">
+    <div class="coastal">
+      <div class="coastal-copy">
+        <div class="section__label" data-i18n="life.place">Loubieh, South Lebanon</div>
+        <h2 id="life-title"><span data-i18n="life.title">Life in</span> <em data-i18n="life.town">Loubieh</em></h2>
+        <p data-i18n="life.intro">Morning coffee under the olive trees. A walk along the shore at Adloun. Fresh fish in Sarafand as the sun slips into the Mediterranean.</p>
+        <a href="#local-guide"><span data-i18n="life.jump">Explore the area</span><span aria-hidden="true">↓</span></a>
       </div>
-      <div class="location__map">
-        <!-- FIX 6: Added title attribute for accessibility -->
-        <iframe
-          title="Map showing Lana Projects location in Saida, Lebanon"
-          src="https://maps.google.com/maps?q=33.428560,35.289743&t=&z=17&ie=UTF8&iwloc=&output=embed"
-          width="100%" height="100%"
-          style="border:0;" allowfullscreen="" loading="lazy">
-        </iframe>
+      <figure class="coastal-scene">
+        <video muted loop playsinline preload="none" poster="edition/coast.jpg" aria-hidden="true">
+          <source src="edition/coast.mp4" type="video/mp4">
+        </video>
+        <figcaption data-i18n="life.caption">A study of the Mediterranean coast</figcaption>
+        <button class="motion" type="button" aria-label="Play coastal film" hidden></button>
+      </figure>
+    </div>
+    <div id="local-guide">
+      <div class="guide-index">
+        <div class="section__label" data-i18n="life.guide">Local guide</div>
+        <h3 data-i18n="life.near">Around Loubieh</h3>
+        <p data-i18n="life.desc">Select a place to see it on the map below.</p>
+        <button type="button" aria-controls="area-map" aria-pressed="true" data-point="33.428560,35.289743" data-zoom="17" data-place="home">
+          <span dir="ltr" aria-hidden="true">01</span><span data-i18n="life.home">LANA Projects</span><small data-i18n="life.type0">Our location</small><span aria-hidden="true">↓</span>
+        </button>
+        <button type="button" aria-controls="area-map" aria-pressed="false" data-point="33.40717,35.26404" data-zoom="16" data-place="shore">
+          <span dir="ltr" aria-hidden="true">02</span><span data-i18n="life.shore">Adloun Beach</span><small data-i18n="life.type1">Coast</small><span aria-hidden="true">↓</span>
+        </button>
+        <button type="button" aria-controls="area-map" aria-pressed="false" data-point="33.42750,35.28796" data-zoom="15" data-place="school">
+          <span dir="ltr" aria-hidden="true">03</span><span data-i18n="life.school">Loubieh Public School</span><small data-i18n="life.type2">Education</small><span aria-hidden="true">↓</span>
+        </button>
+        <button type="button" aria-controls="area-map" aria-pressed="false" data-point="33.45196,35.28623" data-zoom="17" data-place="hospital">
+          <span dir="ltr" aria-hidden="true">04</span><span data-i18n="life.hospital">Kharroubi Hospital</span><small data-i18n="life.type3">Healthcare</small><span aria-hidden="true">↓</span>
+        </button>
+        <button type="button" aria-controls="area-map" aria-pressed="false" data-point="33.4648375,35.3015781" data-zoom="17" data-place="food">
+          <span dir="ltr" aria-hidden="true">05</span><span data-i18n="life.food">King Fish, Sarafand</span><small data-i18n="life.type4">Dining</small><span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <div class="guide-map">
+        <iframe id="area-map" title="LANA Projects, Loubieh" src="https://maps.google.com/maps?q=33.428560,35.289743&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed" loading="lazy" allowfullscreen></iframe>
+        <div class="guide-caption" aria-live="polite" aria-atomic="true">LANA Projects</div>
       </div>
     </div>
   </section>
@@ -928,8 +947,8 @@
         "nav.why": "About LANA","nav.process":"Process","nav.testimonials":"Testimonials","nav.contact":"Contact",
         "cta.schedule":"Schedule Viewing","cta.explore":"Explore Projects","cta.whatsapp":"WhatsApp","cta.whatsappContact":"Contact on WhatsApp",
         "cta.requestDetails":"Request Details","cta.whatsappNow":"WhatsApp Now","cta.call":"Call",
-        "hero.concept":"Architectural concept","hero.kicker":"Loubieh, South Lebanon","hero.title":"Coastal Living,","hero.titleGold":"Elevated.",
-        "hero.subtitle":"Apartments for sale and rent on the Mediterranean coast of South Lebanon.",
+        "hero.concept":"Illustrative view","hero.kicker":"Loubieh, South Lebanon","hero.title":"At home in","hero.titleGold":"the hills.",
+        "hero.subtitle":"Apartments for sale and rent with views of the mountains of South Lebanon.",
         "trust.private":"Private viewings","trust.verified":"Verified units","trust.reply":"Fast WhatsApp reply",
         "finder.link":"Find your home","lead.location":"Location","lead.locationPh":"e.g., Saida ...","lead.interest":"Interest","lead.buy":"Buy","lead.rent":"Rent","lead.both":"Both",
         "lead.budget":"Budget","lead.note":"Only 1\u20132 projects available right now \u2014 contact us to get the latest units and pricing.",
@@ -954,8 +973,25 @@
         "form.name":"Full Name","form.namePh":"Your name","form.email":"Email","form.emailPh":"you@email.com","form.phone":"Phone","form.phonePh":"+961 ...","form.msg":"Message","form.msgPh":"Tell us: buy/rent, budget, move-in date, questions...","form.send":"Send Inquiry",
         "footer.rights":"Lana Projects. All rights reserved.","footer.home":"Home","footer.contact":"Contact",
         "footer.tagline":"Coastal homes in South Lebanon \u2014 guided from inquiry to keys.","footer.linksHeading":"Quick Links","footer.contactHeading":"Get in Touch","footer.faq":"FAQ","footer.location":"Loubieh Al-Janoub, South Lebanon",
-        "location.title":"Prime Location \u2013 Saida, Loubieh","location.desc":"All Lana Projects developments are located in the heart of South Lebanon, offering convenient access to schools, shopping, healthcare, and the Mediterranean coastline.",
-        "location.l1":"Saida - Loubieh","location.l2":"5 min to shopping areas","location.l3":"Close to the sea","location.l4":"Near hospitals & clinics",
+        "life.place": "Loubieh, South Lebanon",
+        "life.title": "Life in",
+        "life.town": "Loubieh",
+        "life.intro": "Morning coffee under the olive trees. A walk along the shore at Adloun. Fresh fish in Sarafand as the sun slips into the Mediterranean.",
+        "life.jump": "Explore the area",
+        "life.caption": "A study of the Mediterranean coast",
+        "life.guide": "Local guide",
+        "life.near": "Around Loubieh",
+        "life.desc": "Select a place to see it on the map below.",
+        "life.home": "LANA Projects",
+        "life.shore": "Adloun Beach",
+        "life.school": "Loubieh Public School",
+        "life.hospital": "Kharroubi Hospital",
+        "life.food": "King Fish, Sarafand",
+        "life.type0": "Our location",
+        "life.type1": "Coast",
+        "life.type2": "Education",
+        "life.type3": "Healthcare",
+        "life.type4": "Dining",
         "stats.s1v":"2\u20133","stats.s1l":"Bedrooms","stats.s2v":"110\u2013220m\u00B2","stats.s2l":"Sizes","stats.s3v":"Private","stats.s3l":"Viewings","stats.s4v":"Limited","stats.s4l":"Units",
         "faq.label":"COMMON QUESTIONS","faq.title":"Frequently Asked Questions",
         "faq.q1":"Can I buy and rent at the same time?","faq.a1":"Yes \u2014 Lana Signature Building and Lana Residences offer both buy and rent options. Lana Villa is currently available for purchase only. Contact us and we'll match you to the right option based on your budget and timeline.",
@@ -984,8 +1020,8 @@
         "nav.why": "عن لانا","nav.process":"\u0627\u0644\u062E\u0637\u0648\u0627\u062A","nav.testimonials":"\u0622\u0631\u0627\u0621 \u0627\u0644\u0639\u0645\u0644\u0627\u0621","nav.contact":"\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627",
         "cta.schedule":"احجز معاينة","cta.explore":"استكشف المشاريع","cta.whatsapp":"واتساب","cta.whatsappContact":"تواصل عبر واتساب",
         "cta.requestDetails":"اطلب التفاصيل","cta.whatsappNow":"واتساب الآن","cta.call":"اتصال",
-        "hero.concept":"تصوّر معماري","hero.kicker":"اللوبية، جنوب لبنان","hero.title":"حياة ساحلية،","hero.titleGold":" بمستوى راقٍ",
-        "hero.subtitle":"شقق للبيع والإيجار على ساحل البحر المتوسط في جنوب لبنان.",
+        "hero.concept":"مشهد تخيّلي","hero.kicker":"اللوبية، جنوب لبنان","hero.title":"بيتك بين","hero.titleGold":"التلال",
+        "hero.subtitle":"شقق للبيع والإيجار بإطلالات على جبال جنوب لبنان.",
         "trust.private":"معاينات خاصة","trust.verified":"وحدات موثوقة","trust.reply":"رد سريع عبر واتساب",
         "finder.link":"ابحث عن منزلك","lead.location":"الموقع","lead.locationPh":"مثال: صيدا","lead.interest":"نوع الطلب","lead.buy":"شراء","lead.rent":"إيجار","lead.both":"شراء أو إيجار",
         "lead.budget":"الميزانية","lead.note":"التوفر محدود ويتغير بسرعة. تواصل معنا للحصول على آخر الوحدات والأسعار.",
@@ -1006,8 +1042,25 @@
         "form.name":"الاسم الكامل","form.namePh":"اكتب اسمك","form.email":"البريد الإلكتروني","form.emailPh":"you@email.com","form.phone":"رقم الهاتف","form.phonePh":"+961 ...","form.msg":"الرسالة","form.msgPh":"اكتب نوع الطلب، الميزانية، والموعد المناسب للمعاينة...","form.send":"إرسال الطلب",
         "footer.rights":"Lana Projects. جميع الحقوق محفوظة.","footer.home":"الرئيسية","footer.contact":"تواصل",
         "footer.tagline":"منازل ساحلية في جنوب لبنان \u2014 نرافقكم من الاستفسار حتى استلام المفاتيح.","footer.linksHeading":"روابط سريعة","footer.contactHeading":"تواصل معنا","footer.faq":"الأسئلة الشائعة","footer.location":"اللوبية، جنوب لبنان",
-        "location.title":"موقع مميز في اللوبية، جنوب لبنان","location.desc":"تقع مشاريع Lana Projects في قلب جنوب لبنان، مع وصول سهل إلى المدارس، الأسواق، الخدمات الصحية، وساحل البحر المتوسط.",
-        "location.l1":"اللوبية، جنوب لبنان","location.l2":"5 دقائق تقريباً من مناطق التسوق","location.l3":"قريب من البحر","location.l4":"بالقرب من المستشفيات والعيادات",
+        "life.place": "اللوبية، جنوب لبنان",
+        "life.title": "الحياة في",
+        "life.town": "اللوبية",
+        "life.intro": "قهوة الصباح تحت أشجار الزيتون، ونزهة على شاطئ عدلون، وسمك طازج في الصرفند مع غروب الشمس في البحر المتوسّط.",
+        "life.jump": "اكتشف المنطقة",
+        "life.caption": "مشهد مستوحى من ساحل المتوسّط",
+        "life.guide": "دليل المنطقة",
+        "life.near": "في اللوبية وجوارها",
+        "life.desc": "اختر مكاناً لعرضه على الخريطة أدناه.",
+        "life.home": "مشاريع لانا",
+        "life.shore": "شاطئ عدلون",
+        "life.school": "مدرسة اللوبية الرسمية",
+        "life.hospital": "مستشفى الخروبي",
+        "life.food": "كينغ فيش، الصرفند",
+        "life.type0": "موقعنا",
+        "life.type1": "الساحل",
+        "life.type2": "التعليم",
+        "life.type3": "الصحة",
+        "life.type4": "المطاعم",
         "stats.s1v":"2-3","stats.s1l":"غرف نوم","stats.s2v":"110-220م²","stats.s2l":"مساحات","stats.s3v":"خاصة","stats.s3l":"معاينات","stats.s4v":"محدودة","stats.s4l":"وحدات",
         "faq.label":"أسئلة شائعة","faq.title":"أسئلة يطرحها العملاء كثيراً",
         "faq.q1":"هل تتوفر خيارات شراء وإيجار؟","faq.a1":"نعم، تتوفر خيارات الشراء والإيجار في Lana Signature Building وLana Residences، بينما Lana Villa متاحة حالياً للشراء فقط. تواصل معنا لنرشح لك الخيار الأنسب حسب ميزانيتك وموعدك.",
@@ -1111,4 +1164,4 @@
       }, { passive: true });
     })();
   </script>
-<script src="edition/home.js"></script></body></html>
+<script src="edition/golden.js"></script></body></html>
